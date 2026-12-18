@@ -1,4 +1,4 @@
-import { FaLinkedin, FaFacebookSquare } from "react-icons/fa";
+import { FaLinkedin, FaFacebookSquare, FaGoogle } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -39,7 +39,7 @@ const Footer = () => {
 
         <div className="text-center md:text-left">
           <h2 className="text-sm font-semibold text-white">Connect with us</h2>
-          <div className="mt-4 flex items-center justify-center gap-5 md:justify-start">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-5 md:justify-start">
           <a
             href="https://www.linkedin.com/company/sharp-gbs/?viewAsMember=true"
             target="_blank"
@@ -57,6 +57,15 @@ const Footer = () => {
           >
             <FaFacebookSquare aria-hidden="true" className="text-lg" />
             Facebook
+          </a>
+          <a
+            href="https://share.google/nrImGYbSLL9y45P87"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg text-sm text-slate-400 transition hover:text-white"
+          >
+            <FaGoogle aria-hidden="true" className="text-lg" />
+            Business Profile
           </a>
           </div>
         </div>

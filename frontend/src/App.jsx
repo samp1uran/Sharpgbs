@@ -13,6 +13,7 @@ import Admin from "./components/Admin";
 import Contact from "./components/Contact";
 import FinancialServices from "./components/FinancialServices";
 import Development from "./components/Development";
+import ServiceDetails from "./components/ServiceDetails";
 import { AnimatePresence } from "framer-motion";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -61,6 +62,70 @@ function App() {
                 element={<FinancialServices />}
               />
               <Route path="/services/development" element={<Development />} />
+              <Route
+                path="/services/digital-presence"
+                element={
+                  <ServiceDetails
+                    eyebrow="Digital presence"
+                    title="Build a Stronger Digital Presence"
+                    description="Make it easier for customers to discover your business and understand what you offer with consistent, thoughtful support across your digital channels."
+                    services={[
+                      {
+                        title: "Website Content & Updates",
+                        description:
+                          "Keep key pages, business information, and offers current across your website.",
+                      },
+                      {
+                        title: "Search Visibility",
+                        description:
+                          "Improve on-page content and business details to help customers find you online.",
+                      },
+                      {
+                        title: "Business Profiles",
+                        description:
+                          "Keep your digital profiles accurate, complete, and consistent with your brand.",
+                      },
+                      {
+                        title: "Digital Content Support",
+                        description:
+                          "Plan and update useful content that clearly communicates your services.",
+                      },
+                    ]}
+                  />
+                }
+              />
+              <Route
+                path="/services/ecommerce-management"
+                element={
+                  <ServiceDetails
+                    eyebrow="E-commerce management"
+                    title="E-commerce Management"
+                    description="Keep your online store accurate, organized, and ready to serve customers with reliable day-to-day content and catalog support."
+                    services={[
+                      {
+                        title: "Product Catalog Updates",
+                        description:
+                          "Add and maintain product descriptions, images, categories, and pricing information.",
+                      },
+                      {
+                        title: "Store Content Management",
+                        description:
+                          "Update banners, promotions, store pages, and other customer-facing content.",
+                      },
+                      {
+                        title: "Order & Inventory Coordination",
+                        description:
+                          "Support routine order and inventory record updates to keep store information organized.",
+                      },
+                      {
+                        title: "Store Quality Checks",
+                        description:
+                          "Review key product and shopping pages for accuracy and a consistent customer experience.",
+                      },
+                    ]}
+                  />
+                }
+              />
             </Routes>
           </AnimatePresence>
         </div>

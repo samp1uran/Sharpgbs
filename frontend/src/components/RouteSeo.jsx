@@ -5,9 +5,9 @@ const SITE = "https://www.sharpgbs.in";
 
 const PAGES = {
   "/": {
-    title: "Sharp GBS | Web Development Company in Ludhiana",
+    title: "Website Designer & Web Development in Ludhiana | Sharp GBS",
     description:
-      "Sharp GBS is a Ludhiana-based web development company offering WordPress development, SEO, bookkeeping, data analysis and digital consulting.",
+      "Looking for a website designer in Ludhiana? Sharp GBS offers website design, development consultations, WordPress support, SEO, and practical business help.",
   },
   "/about": {
     title: "About Sharp GBS | Web Development & Business Support in Ludhiana",
@@ -19,14 +19,24 @@ const PAGES = {
     description: "Sharp GBS admin panel.",
   },
   "/services/development": {
-    title: "Web Development & WordPress Services in Ludhiana | Sharp GBS",
+    title: "Website Designer & WordPress Services in Ludhiana | Sharp GBS",
     description:
-      "Custom website development, WordPress management, SEO and speed optimization for businesses, from Sharp GBS in Ludhiana.",
+      "Need a website designer in Ludhiana? Sharp GBS offers custom website design, development consultation, WordPress management, SEO, and ongoing website help.",
   },
   "/services/financialServices": {
     title: "Bookkeeping & Financial Services in Ludhiana | Sharp GBS",
     description:
       "Reliable bookkeeping, data analysis and financial support services for growing businesses from Sharp GBS.",
+  },
+  "/services/digital-presence": {
+    title: "Digital Presence Services in Ludhiana | Sharp GBS",
+    description:
+      "Strengthen your online presence with website content, search visibility, business profile, and digital content support from Sharp GBS.",
+  },
+  "/services/ecommerce-management": {
+    title: "E-commerce Management Services | Sharp GBS",
+    description:
+      "Keep your online store organized with product catalog, store content, and routine e-commerce management support from Sharp GBS.",
   },
   "/contact": {
     title: "Contact Sharp GBS | Web Development Company in Ludhiana",

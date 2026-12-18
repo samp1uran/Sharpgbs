@@ -44,12 +44,11 @@ export default function Home() {
                 </span>
               </h1>
               <p className="max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-                At Sharp GBS, we understand that running a successful business
-                takes more than hard work; it takes the right support and
-                expertise. Our professional services help streamline operations,
-                strengthen your online presence, and support better decisions.
-                From startups to established businesses, we tailor our work to
-                your needs.
+                Looking for a website designer or practical website help in
+                Ludhiana? Sharp GBS provides website design and development,
+                consultations, WordPress management, SEO, and reliable business
+                support. We help businesses strengthen their online presence
+                with solutions tailored to their needs.
               </p>
               <Link
                 to="/contact"

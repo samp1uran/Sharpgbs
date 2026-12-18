@@ -11,8 +11,39 @@ import { createClient } from "@supabase/supabase-js";
 dotenv.config();
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+app.disable("x-powered-by");
+if (process.env.VERCEL) app.set("trust proxy", 1);
+
+const allowedOrigins = new Set(
+  (
+    process.env.CORS_ORIGINS ||
+    (process.env.NODE_ENV === "production"
+      ? "https://sharpgbs.in,https://www.sharpgbs.in"
+      : "http://localhost:5173,http://127.0.0.1:5173,https://sharpgbs.in,https://www.sharpgbs.in")
+  )
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+);
+
+app.use(
+  cors({
+    origin: (origin, callback) =>
+      callback(null, !origin || allowedOrigins.has(origin)),
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    maxAge: 86400,
+  }),
+);
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  res.setHeader("Cache-Control", "no-store");
+  next();
+});
+app.use(express.json({ limit: "20kb" }));
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -31,37 +62,99 @@ const transporter =
           user: emailUser,
           pass: emailPass,
         },
-        logger: true,
-        debug: true,
       })
     : null;
 
-app.post(["/contact", "/api/contact"], async (req, res) => {
+const createRateLimiter = (limit, windowMs, message) => {
+  const requests = new Map();
+
+  return (req, res, next) => {
+    const now = Date.now();
+    const key = req.ip || req.socket.remoteAddress || "unknown";
+    let attempt = requests.get(key);
+
+    if (!attempt || attempt.resetAt <= now) {
+      attempt = { count: 0, resetAt: now + windowMs };
+    }
+
+    if (attempt.count >= limit) {
+      res.setHeader(
+        "Retry-After",
+        String(Math.max(1, Math.ceil((attempt.resetAt - now) / 1000))),
+      );
+      return res.status(429).json({ success: false, msg: message });
+    }
+
+    attempt.count += 1;
+    requests.set(key, attempt);
+
+    if (requests.size > 5000) {
+      for (const [client, record] of requests) {
+        if (record.resetAt <= now) requests.delete(client);
+      }
+    }
+
+    return next();
+  };
+};
+
+const contactRateLimiter = createRateLimiter(
+  10,
+  15 * 60 * 1000,
+  "Too many contact requests. Please try again later.",
+);
+const escapeHtml = (value) =>
+  value.replace(/[&<>"']/g, (character) => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    };
+    return entities[character];
+  });
+
+app.post(["/contact", "/api/contact"], contactRateLimiter, async (req, res) => {
   let stage = "configuration";
 
   try {
+    const { name, email, phone, message } = req.body ?? {};
+    const fields = [name, email, phone, message];
+    if (
+      fields.some((field) => typeof field !== "string" || !field.trim()) ||
+      name.trim().length > 100 ||
+      email.trim().length > 254 ||
+      phone.trim().length > 40 ||
+      message.trim().length > 3000 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+    ) {
+      return res
+        .status(400)
+        .json({ success: false, msg: "Please provide valid contact details." });
+    }
+
+    const contact = {
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      message: message.trim(),
+    };
+
     if (!supabase || !transporter) {
       console.error(
         "Contact service is missing required Supabase or email configuration.",
       );
       return res.status(503).json({
         success: false,
-        msg: "The contact service is not configured. Please contact the site administrator.",
+        msg: "The contact service is temporarily unavailable. Please try again later.",
       });
-    }
-
-    const { name, email, phone, message } = req.body;
-
-    if (!name || !email || !phone || !message) {
-      return res
-        .status(400)
-        .json({ success: false, msg: "All fields required" });
     }
 
     stage = "database";
     const { error: insertError } = await supabase
       .from("contacts")
-      .insert([{ name, email, phone, message }]);
+      .insert([contact]);
 
     if (insertError) {
       throw insertError;
@@ -69,16 +162,23 @@ app.post(["/contact", "/api/contact"], async (req, res) => {
 
     stage = "email";
     const mailOptions = {
-      from: `"Website Contact Form" <${email}>`,
+      from: emailUser,
+      replyTo: contact.email,
       to: emailUser,
       subject: "New Contact Form Submission",
       html: `
         <h2>New Contact Message</h2>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone}</p>
-        <p><strong>Message:</strong> ${message}</p>
+        <p><strong>Name:</strong> ${escapeHtml(contact.name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(contact.email)}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(contact.phone)}</p>
+        <p><strong>Message:</strong> ${escapeHtml(contact.message)}</p>
       `,
+      text: [
+        `Name: ${contact.name}`,
+        `Email: ${contact.email}`,
+        `Phone: ${contact.phone}`,
+        `Message: ${contact.message}`,
+      ].join("\n"),
     };
 
     await transporter.sendMail(mailOptions);
@@ -91,13 +191,10 @@ app.post(["/contact", "/api/contact"], async (req, res) => {
         : { message: String(err) };
     const errorCode =
       typeof errorDetails.code === "string" ? errorDetails.code : undefined;
-    const errorMessage =
-      typeof errorDetails.message === "string" ? errorDetails.message : "";
 
     console.error("Contact submission failed:", {
       stage,
       code: errorCode,
-      message: errorMessage,
     });
 
     if (stage === "email") {
@@ -109,42 +206,10 @@ app.post(["/contact", "/api/contact"], async (req, res) => {
     }
 
     if (stage === "database") {
-      const normalizedMessage = errorMessage.toLowerCase();
-      let msg =
-        "We could not save your message. Please try again later or contact us on WhatsApp.";
-
-      if (
-        errorCode === "42P01" ||
-        errorCode === "PGRST205" ||
-        /relation .* does not exist|could not find the table/.test(
-          normalizedMessage,
-        )
-      ) {
-        msg =
-          "The Supabase public.contacts table is missing. Create it with name, email, phone, and message columns, then try again.";
-      } else if (
-        errorCode === "42703" ||
-        errorCode === "PGRST204" ||
-        /column .* does not exist|could not find the .* column/.test(
-          normalizedMessage,
-        )
-      ) {
-        msg =
-          "The Supabase contacts table is missing a required column. Check that it has name, email, phone, and message columns.";
-      } else if (
-        errorCode === "42501" ||
-        /permission denied|row.level security/.test(normalizedMessage)
-      ) {
-        msg =
-          "Supabase denied access to the contacts table. Check that Vercel uses the Supabase secret or service_role key for SUPABASE_SERVICE_ROLE_KEY.";
-      } else if (errorCode) {
-        msg = `Supabase could not save your message (database error ${errorCode}). Check the Supabase logs for details.`;
-      }
-
       return res.status(500).json({
         success: false,
         code: "CONTACT_SAVE_FAILED",
-        msg,
+        msg: "We could not save your message. Please try again later or contact us on WhatsApp.",
       });
     }
 
@@ -273,37 +338,45 @@ const listTestimonials = (visibleOnly) => async (_req, res) => {
 
 app.get(["/testimonials", "/api/testimonials"], listTestimonials(true));
 
-app.post(["/admin/login", "/api/admin/login"], (req, res) => {
-  if (!adminPassword) {
-    return res.status(503).json({
-      success: false,
-      msg: "The admin panel is not configured.",
-    });
-  }
+app.post(
+  ["/admin/login", "/api/admin/login"],
+  createRateLimiter(
+    10,
+    15 * 60 * 1000,
+    "Too many login requests. Please try again later.",
+  ),
+  (req, res) => {
+    if (!adminPassword) {
+      return res.status(503).json({
+        success: false,
+        msg: "The admin panel is not configured.",
+      });
+    }
 
-  const attempt = failedLogins.get(req.ip) || { count: 0, since: Date.now() };
-  if (Date.now() - attempt.since > LOCKOUT_MS) {
-    attempt.count = 0;
-    attempt.since = Date.now();
-  }
-  if (attempt.count >= MAX_FAILED_LOGINS) {
-    return res.status(429).json({
-      success: false,
-      msg: "Too many attempts. Please try again later.",
-    });
-  }
+    const attempt = failedLogins.get(req.ip) || { count: 0, since: Date.now() };
+    if (Date.now() - attempt.since > LOCKOUT_MS) {
+      attempt.count = 0;
+      attempt.since = Date.now();
+    }
+    if (attempt.count >= MAX_FAILED_LOGINS) {
+      return res.status(429).json({
+        success: false,
+        msg: "Too many attempts. Please try again later.",
+      });
+    }
 
-  if (!safeEqual(req.body?.password ?? "", adminPassword)) {
-    attempt.count += 1;
-    failedLogins.set(req.ip, attempt);
-    return res
-      .status(401)
-      .json({ success: false, msg: "Incorrect password." });
-  }
+    if (!safeEqual(req.body?.password ?? "", adminPassword)) {
+      attempt.count += 1;
+      failedLogins.set(req.ip, attempt);
+      return res
+        .status(401)
+        .json({ success: false, msg: "Incorrect password." });
+    }
 
-  failedLogins.delete(req.ip);
-  return res.status(200).json({ success: true, token: createToken() });
-});
+    failedLogins.delete(req.ip);
+    return res.status(200).json({ success: true, token: createToken() });
+  },
+);
 
 app.get(
   ["/admin/testimonials", "/api/admin/testimonials"],
@@ -694,11 +767,16 @@ app.delete(
   },
 );
 
-app.use((err, _req, res, next) => {
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+
   if (err?.type === "entity.too.large") {
     return res.status(413).json({
       success: false,
-      msg: "Image is too large. Maximum size is 2 MB.",
+      msg:
+        req.path.includes("/courses/thumbnail")
+          ? "Image is too large. Maximum size is 2 MB."
+          : "Request body is too large.",
     });
   }
 
@@ -709,10 +787,19 @@ app.use((err, _req, res, next) => {
     });
   }
 
-  next(err);
+  console.error("Unhandled API error:", {
+    message: err?.message || "Unknown error",
+  });
+  return res.status(500).json({
+    success: false,
+    msg: "The server could not process your request.",
+  });
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () =>
-  console.log(`Server running on http://localhost:${PORT}`)
+const HOST =
+  process.env.HOST ||
+  (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
+app.listen(PORT, HOST, () =>
+  console.log(`Server running on http://${HOST}:${PORT}`),
 );

@@ -7,14 +7,14 @@ export default function Development() {
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-10 leading-relaxed sm:px-6 sm:py-14 lg:px-8">
         <header className="mx-auto max-w-3xl space-y-3 text-center">
           <span className="text-sm font-semibold uppercase tracking-[0.16em] text-blue-700">
-            Website care and support
+            Website design, development &amp; support
           </span>
           <h1 className="text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
             Development
           </h1>
           <p className="text-lg text-slate-600">
-            Practical WordPress management to keep your website secure, up to
-            date, and working smoothly.
+            Get expert help from an initial website design consultation through
+            WordPress development and ongoing website care.
           </p>
         </header>
 

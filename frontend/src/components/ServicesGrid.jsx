@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Briefcase, Settings } from "lucide-react";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Globe2,
+  Settings,
+  ShoppingCart,
+} from "lucide-react";
 
 const services = [
   {
@@ -13,6 +19,20 @@ const services = [
     description: "Manage website updates, themes, and plugins.",
     icon: <Settings className="h-6 w-6" />,
     link: "/services/development",
+  },
+  {
+    title: "Digital Presence",
+    description:
+      "Build a stronger online presence with website, search, and digital profile support.",
+    icon: <Globe2 className="h-6 w-6" />,
+    link: "/services/digital-presence",
+  },
+  {
+    title: "E-commerce Management",
+    description:
+      "Keep your online store organized with product, catalog, and content management.",
+    icon: <ShoppingCart className="h-6 w-6" />,
+    link: "/services/ecommerce-management",
   },
 ];
 

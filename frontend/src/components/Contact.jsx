@@ -16,6 +16,7 @@ const fields = [
     type: "text",
     placeholder: "Your name",
     autoComplete: "name",
+    maxLength: 100,
   },
   {
     id: "email",
@@ -23,6 +24,7 @@ const fields = [
     type: "email",
     placeholder: "you@example.com",
     autoComplete: "email",
+    maxLength: 254,
   },
   {
     id: "phone",
@@ -30,6 +32,7 @@ const fields = [
     type: "tel",
     placeholder: "+91 98765 43210",
     autoComplete: "tel",
+    maxLength: 40,
   },
 ];
 
@@ -70,7 +73,6 @@ function Contact() {
       } catch {
         console.error("Contact endpoint returned a non-JSON response.", {
           status: response.status,
-          body: responseBody.slice(0, 500),
         });
         throw new Error(
           `The contact service returned an unexpected response (HTTP ${response.status}). Please try again later or contact us on WhatsApp.`,
@@ -143,7 +145,8 @@ function Contact() {
             )}
 
             <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-5">
-              {fields.map(({ id, label, type, placeholder, autoComplete }) => (
+              {fields.map(
+                ({ id, label, type, placeholder, autoComplete, maxLength }) => (
                 <div key={id} className="space-y-2">
                   <label
                     htmlFor={id}
@@ -159,11 +162,13 @@ function Contact() {
                     onChange={handleChange}
                     placeholder={placeholder}
                     autoComplete={autoComplete}
+                    maxLength={maxLength}
                     required
                     className={inputClassName}
                   />
-                </div>
-              ))}
+                  </div>
+                ),
+              )}
 
               <div className="space-y-2">
                 <label
@@ -180,6 +185,7 @@ function Contact() {
                   onChange={handleChange}
                   placeholder="How can we help?"
                   required
+                  maxLength={3000}
                   className={`${inputClassName} resize-y`}
                 />
               </div>
