@@ -389,6 +389,9 @@ const THUMBNAIL_DIR = path.resolve(
   "../frontend/public/course-thumbnails",
 );
 const THUMBNAIL_FILE_PATTERN = /^[0-9a-f-]{36}\.(png|jpg|webp)$/;
+const THUMBNAIL_STATIC_URLS = new Set([
+  `${THUMBNAIL_PREFIX}Computer%20Course.jpeg`,
+]);
 
 const detectImageType = (buffer) => {
   if (
@@ -412,12 +415,21 @@ const detectImageType = (buffer) => {
   return null;
 };
 
-const isOwnThumbnailUrl = (url) =>
-  url.startsWith(THUMBNAIL_PREFIX) &&
+const isUploadedThumbnailUrl = (url) =>
   THUMBNAIL_FILE_PATTERN.test(url.slice(THUMBNAIL_PREFIX.length));
 
+const isOwnThumbnailUrl = (url) =>
+  url.startsWith(THUMBNAIL_PREFIX) &&
+  (isUploadedThumbnailUrl(url) || THUMBNAIL_STATIC_URLS.has(url));
+
 const removeThumbnail = async (url) => {
-  if (!url || !isOwnThumbnailUrl(url)) return;
+  if (
+    !url ||
+    !url.startsWith(THUMBNAIL_PREFIX) ||
+    !isUploadedThumbnailUrl(url)
+  ) {
+    return;
+  }
 
   try {
     await fs.rm(path.join(THUMBNAIL_DIR, url.slice(THUMBNAIL_PREFIX.length)), {

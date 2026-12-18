@@ -9,8 +9,6 @@ import {
 import Home from "./components/Home";
 import About from "./components/About";
 import Legal from "./components/Legal";
-import Courses from "./components/Courses";
-import CourseDetail from "./components/CourseDetail";
 import Admin from "./components/Admin";
 import Contact from "./components/Contact";
 import FinancialServices from "./components/FinancialServices";
@@ -46,8 +44,7 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/legal" element={<Legal />} />
-              <Route path="/courses" element={<Courses />} />
-              <Route path="/courses/:slug" element={<CourseDetail />} />
+              <Route path="/courses/*" element={<Navigate to="/" replace />} />
               <Route path="/admin" element={<Admin />} />
               <Route
                 path="/privacy"

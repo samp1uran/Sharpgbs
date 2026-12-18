@@ -14,11 +14,6 @@ const PAGES = {
     description:
       "Learn about Sharp GBS, a Ludhiana team delivering web development, WordPress management, bookkeeping, data analysis and digital consulting.",
   },
-  "/courses": {
-    title: "Courses | Sharp GBS",
-    description:
-      "Explore practical, hands-on courses from Sharp GBS in Ludhiana and enroll today.",
-  },
   "/admin": {
     title: "Admin | Sharp GBS",
     description: "Sharp GBS admin panel.",
@@ -55,15 +50,7 @@ export default function RouteSeo() {
 
   useEffect(() => {
     const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
-    const page =
-      PAGES[path] ||
-      (path.startsWith("/courses/")
-        ? {
-            title: "Course Details | Sharp GBS",
-            description:
-              "Course duration, fee, eligibility and curriculum from Sharp GBS.",
-          }
-        : PAGES["/"]);
+    const page = PAGES[path] || PAGES["/"];
     const url = `${SITE}${path === "/" ? "/" : path}`;
 
     document.title = page.title;
