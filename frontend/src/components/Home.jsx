@@ -8,11 +8,11 @@ import { ArrowRight } from "lucide-react";
 import { ExpertiseChips } from "./StyledUI";
 
 const expertise = [
-  "Bookkeeping",
+  "Financial recordkeeping",
+  "Website development",
   "WordPress management",
-  "Data analysis",
-  "Content writing",
-  "Digital consulting",
+  "SEO & digital presence",
+  "E-commerce management",
 ];
 
 export default function Home() {
@@ -35,20 +35,20 @@ export default function Home() {
             <div className="space-y-7">
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/90 px-4 py-2 text-sm font-semibold text-blue-800 shadow-sm">
                 <span className="h-2 w-2 rounded-full bg-cyan-500" />
-                Reliable support for growing businesses
+                Business, digital & technology support
               </span>
               <h1 className="max-w-xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.5rem]">
-                The right support to{" "}
+                One reliable team for{" "}
                 <span className="bg-gradient-to-r from-blue-700 to-cyan-600 bg-clip-text text-transparent">
-                  move your business forward.
+                  every stage of your business.
                 </span>
               </h1>
               <p className="max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
-                Looking for a website designer or practical website help in
-                Ludhiana? Sharp GBS provides website design and development,
-                consultations, WordPress management, SEO, and reliable business
-                support. We help businesses strengthen their online presence
-                with solutions tailored to their needs.
+                Sharp GBS helps businesses stay organized, build a stronger
+                online presence, and keep day-to-day operations running
+                smoothly. From financial recordkeeping and website development
+                to SEO, digital profiles, and e-commerce management, get
+                practical support tailored to your goals.
               </p>
               <Link
                 to="/contact"
@@ -82,13 +82,13 @@ export default function Home() {
               Our mission
             </span>
             <h2 className="max-w-lg text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-              Helping you do your best work.
+              Complete support for your finances, website, and online business.
             </h2>
             <p className="text-base leading-8 text-slate-600 sm:text-lg">
-              Our mission is to empower businesses by providing reliable
-              services that simplify processes and improve productivity. Every
-              business deserves high-quality support, and we’re committed to
-              delivering work that helps you move forward with confidence.
+              We bring financial services, web development, digital presence,
+              and e-commerce management together under one roof. Our goal is
+              to simplify the work behind your business, improve visibility,
+              and give you dependable support to grow with confidence.
             </p>
           </div>
         </section>
@@ -105,7 +105,8 @@ export default function Home() {
               Our Services
             </h2>
             <p className="text-slate-600">
-              Practical, professional support built around your business needs.
+              Financial, technical, and digital solutions designed to solve
+              everyday business challenges.
             </p>
           </div>
           <ServicesGrid />
@@ -123,12 +124,12 @@ export default function Home() {
               Let’s work together
             </span>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Ready to take the next step?
+              Need one service or end-to-end support?
             </h2>
             <p className="text-slate-300">
-              Get in touch to see how Sharp GBS can support your growth and
-              success. We’re here to answer your questions and find the right
-              solution for your business.
+              Tell us what your business needs. We’ll help you choose the right
+              mix of financial, development, digital presence, and e-commerce
+              services.
             </p>
             <Link
               to="/contact"

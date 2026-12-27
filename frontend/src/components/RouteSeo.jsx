@@ -5,9 +5,9 @@ const SITE = "https://www.sharpgbs.in";
 
 const PAGES = {
   "/": {
-    title: "Website Designer & Web Development in Ludhiana | Sharp GBS",
+    title: "Business, Web & Digital Services in Ludhiana | Sharp GBS",
     description:
-      "Looking for a website designer in Ludhiana? Sharp GBS offers website design, development consultations, WordPress support, SEO, and practical business help.",
+      "Sharp GBS provides financial services, website development, WordPress support, SEO, digital presence, and e-commerce management for businesses in Ludhiana.",
   },
   "/about": {
     title: "About Sharp GBS | Web Development & Business Support in Ludhiana",
