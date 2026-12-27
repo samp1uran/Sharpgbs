@@ -111,6 +111,12 @@ function Contact() {
               Have a question or a project in mind? Send us a message and our
               team will be happy to help.
             </p>
+            <a
+              href="mailto:info@sharpgbs.in"
+              className="mt-4 font-semibold text-sky-200 transition hover:text-white"
+            >
+              info@sharpgbs.in
+            </a>
             <DotLottieReact
               src="https://lottie.host/94a723c2-146e-480a-9822-d01e3cde9ca4/Mkre1yDMOm.lottie"
               loop
