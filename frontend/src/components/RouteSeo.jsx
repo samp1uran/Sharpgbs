@@ -38,6 +38,11 @@ const PAGES = {
     description:
       "Keep your online store organized with product catalog, store content, and routine e-commerce management support from Sharp GBS.",
   },
+  "/services/custom-erp-apps": {
+    title: "Custom ERP & App Development in Gonda, UP | Sharp GBS",
+    description:
+      "Build custom ERP software, business dashboards, workflow automation, and mobile or web apps with Sharp GBS in Gonda, Uttar Pradesh.",
+  },
   "/contact": {
     title: "Contact Sharp GBS | Website Company in Gonda, Uttar Pradesh",
     description:

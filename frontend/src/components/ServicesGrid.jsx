@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   Briefcase,
+  Cpu,
   Globe2,
   Settings,
   ShoppingCart,
@@ -33,6 +34,13 @@ const services = [
       "Keep your online store organized with product, catalog, and content management.",
     icon: <ShoppingCart className="h-6 w-6" />,
     link: "/services/ecommerce-management",
+  },
+  {
+    title: "Custom ERP & Apps",
+    description:
+      "Automate operations with custom business software, ERP workflows, and mobile or web apps.",
+    icon: <Cpu className="h-6 w-6" />,
+    link: "/services/custom-erp-apps",
   },
 ];
 

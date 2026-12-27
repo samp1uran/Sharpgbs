@@ -126,6 +126,38 @@ function App() {
                   />
                 }
               />
+              <Route
+                path="/services/custom-erp-apps"
+                element={
+                  <ServiceDetails
+                    eyebrow="Custom business software"
+                    title="Custom ERP & Apps"
+                    description="Build business software around your actual workflow instead of forcing your team to adapt to generic tools. Sharp GBS develops secure ERP systems, internal dashboards, mobile apps, and web applications for growing businesses."
+                    services={[
+                      {
+                        title: "Custom ERP Development",
+                        description:
+                          "Plan and build role-based ERP modules for sales, accounts, inventory, purchasing, staff, and operations.",
+                      },
+                      {
+                        title: "Business Process Automation",
+                        description:
+                          "Replace repetitive spreadsheets and manual steps with approvals, alerts, reporting, and connected workflows.",
+                      },
+                      {
+                        title: "Mobile & Web Apps",
+                        description:
+                          "Create practical customer-facing or internal apps for Android, mobile web, desktop, and browser-based use.",
+                      },
+                      {
+                        title: "Integrations & Support",
+                        description:
+                          "Connect your software with payment, billing, email, inventory, reporting, and other existing business systems.",
+                      },
+                    ]}
+                  />
+                }
+              />
             </Routes>
           </AnimatePresence>
         </div>
