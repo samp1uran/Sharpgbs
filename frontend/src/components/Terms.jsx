@@ -165,7 +165,30 @@ export default function Terms({ id }) {
 
             <div className="space-y-6">
               <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                <span className="text-blue-600">8.</span> Disclaimers
+                <span className="text-blue-600">8.</span> Advertising, Partner Links &amp; Payments
+              </h2>
+              <div className="space-y-4 pl-6 border-l-2 border-slate-100 text-slate-600">
+                <p>
+                  This website may display advertisements provided by Google
+                  AdSense. Some external links may be sponsored or affiliate
+                  partner links, and Sharp Gbs may receive compensation when a
+                  visitor follows or purchases through those links. This does
+                  not change the price paid by the visitor.
+                </p>
+                <p>
+                  Service payments are accepted through the displayed UPI
+                  handle only after the scope, amount, and payment terms have
+                  been agreed with Sharp Gbs. Visitors must verify the payment
+                  recipient before completing a transfer. Digital products,
+                  when offered, will include their price and delivery terms
+                  before purchase.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+                <span className="text-blue-600">9.</span> Disclaimers
               </h2>
               <p className="text-slate-600 pl-6 border-l-2 border-slate-100">
                 The Services are provided "as-is" and "as-available" without
@@ -176,7 +199,7 @@ export default function Terms({ id }) {
 
             <div className="space-y-6">
               <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                <span className="text-blue-600">9.</span> Limitation of Liability
+                <span className="text-blue-600">10.</span> Limitation of Liability
               </h2>
               <p className="text-slate-600 pl-6 border-l-2 border-slate-100">
                 To the fullest extent permitted by law, Sharp Gbs and its

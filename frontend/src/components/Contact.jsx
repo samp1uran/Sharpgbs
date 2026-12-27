@@ -117,6 +117,15 @@ function Contact() {
             >
               info@sharpgbs.in
             </a>
+            <p className="mt-4 max-w-md text-sm leading-6 text-slate-300">
+              Office: Parsia Agyaram Mahadeoo, Gonda, Uttar Pradesh 271601
+            </p>
+            <a
+              href="upi://pay?pa=paytmqr5m6lvnwbzy@paytm&pn=Sharp%20GBS&cu=INR"
+              className="mt-4 inline-flex rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
+            >
+              Pay agreed service amount by UPI
+            </a>
             <DotLottieReact
               src="https://lottie.host/94a723c2-146e-480a-9822-d01e3cde9ca4/Mkre1yDMOm.lottie"
               loop

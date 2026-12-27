@@ -157,7 +157,13 @@ const Privacy = ({ id }) => {
               <h3 className="text-2xl font-bold text-slate-900 tracking-tight">Cookies</h3>
             </div>
             <p className="text-lg text-slate-600 leading-relaxed">
-              Our site may use cookies to enhance your experience. You can choose to accept or decline cookies via your browser settings. Please note that declining cookies may limit certain features of our website.
+              Our site may use cookies to enhance your experience and, through
+              Google AdSense, deliver and measure advertising. Google may use
+              cookies or advertising identifiers to provide relevant ads.
+              Partner and analytics providers may also process usage data under
+              their own privacy policies. You can manage cookies through your
+              browser settings; declining cookies may limit some features or
+              advertising personalization.
             </p>
           </section>
 

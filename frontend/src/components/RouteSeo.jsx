@@ -5,33 +5,33 @@ const SITE = "https://www.sharpgbs.in";
 
 const PAGES = {
   "/": {
-    title: "Business, Web & Digital Services in Ludhiana | Sharp GBS",
+    title: "Website & Business Services in Gonda, Uttar Pradesh | Sharp GBS",
     description:
-      "Sharp GBS provides financial services, website development, WordPress support, SEO, digital presence, and e-commerce management for businesses in Ludhiana.",
+      "Need a website in Gonda, Uttar Pradesh? Sharp GBS offers website design, development, SEO, WordPress support, financial services, and e-commerce management.",
   },
   "/about": {
-    title: "About Sharp GBS | Web Development & Business Support in Ludhiana",
+    title: "About Sharp GBS | Website & Business Support in Gonda, UP",
     description:
-      "Learn about Sharp GBS, a Ludhiana team delivering web development, WordPress management, bookkeeping, data analysis and digital consulting.",
+      "Learn about Sharp GBS, serving Gonda and Uttar Pradesh with website development, WordPress management, SEO, bookkeeping, and digital support.",
   },
   "/admin": {
     title: "Admin | Sharp GBS",
     description: "Sharp GBS admin panel.",
   },
   "/services/development": {
-    title: "Website Designer & WordPress Services in Ludhiana | Sharp GBS",
+    title: "Website Designer in Gonda, Uttar Pradesh | Sharp GBS",
     description:
-      "Need a website designer in Ludhiana? Sharp GBS offers custom website design, development consultation, WordPress management, SEO, and ongoing website help.",
+      "Need a website designer in Gonda or Uttar Pradesh? Sharp GBS offers custom website design, development, WordPress management, SEO, and ongoing website support.",
   },
   "/services/financialServices": {
-    title: "Bookkeeping & Financial Services in Ludhiana | Sharp GBS",
+    title: "Bookkeeping & Financial Services in Gonda, UP | Sharp GBS",
     description:
       "Reliable bookkeeping, data analysis and financial support services for growing businesses from Sharp GBS.",
   },
   "/services/digital-presence": {
     title: "Digital Presence Services in Ludhiana | Sharp GBS",
     description:
-      "Strengthen your online presence with website content, search visibility, business profile, and digital content support from Sharp GBS.",
+      "Strengthen your business presence in Gonda and Uttar Pradesh with website content, search visibility, business profile, and digital content support.",
   },
   "/services/ecommerce-management": {
     title: "E-commerce Management Services | Sharp GBS",
@@ -39,9 +39,9 @@ const PAGES = {
       "Keep your online store organized with product catalog, store content, and routine e-commerce management support from Sharp GBS.",
   },
   "/contact": {
-    title: "Contact Sharp GBS | Web Development Company in Ludhiana",
+    title: "Contact Sharp GBS | Website Company in Gonda, Uttar Pradesh",
     description:
-      "Get in touch with Sharp GBS for web development, WordPress and business support. Call or WhatsApp +91 90977 78000.",
+      "Contact Sharp GBS in Parsia Agyaram, Gonda for website design, development, SEO, and business support. Call or WhatsApp +91 90977 78000.",
   },
   "/legal": {
     title: "Privacy Policy & Terms of Service | Sharp GBS",

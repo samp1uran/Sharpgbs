@@ -35,7 +35,7 @@ export default function Home() {
             <div className="space-y-7">
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/90 px-4 py-2 text-sm font-semibold text-blue-800 shadow-sm">
                 <span className="h-2 w-2 rounded-full bg-cyan-500" />
-                Business, digital & technology support
+                Business & website support in Gonda, Uttar Pradesh
               </span>
               <h1 className="max-w-xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.5rem]">
                 One reliable team for{" "}
@@ -46,9 +46,10 @@ export default function Home() {
               <p className="max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
                 Sharp GBS helps businesses stay organized, build a stronger
                 online presence, and keep day-to-day operations running
-                smoothly. From financial recordkeeping and website development
-                to SEO, digital profiles, and e-commerce management, get
-                practical support tailored to your goals.
+                smoothly. From Parsia Agyaram, Mahadeo in Gonda, we provide
+                website design and development, financial recordkeeping, SEO,
+                digital profile support, and e-commerce management across Uttar
+                Pradesh.
               </p>
               <Link
                 to="/contact"
@@ -105,8 +106,8 @@ export default function Home() {
               Our Services
             </h2>
             <p className="text-slate-600">
-              Financial, technical, and digital solutions designed to solve
-              everyday business challenges.
+              Website, financial, SEO, digital presence, and e-commerce support
+              for businesses in Gonda and across Uttar Pradesh.
             </p>
           </div>
           <ServicesGrid />

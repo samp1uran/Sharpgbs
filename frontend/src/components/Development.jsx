@@ -14,7 +14,8 @@ export default function Development() {
           </h1>
           <p className="text-lg text-slate-600">
             Get expert help from an initial website design consultation through
-            WordPress development and ongoing website care.
+            custom and WordPress website development, SEO, and ongoing website
+            care from our Gonda, Uttar Pradesh office.
           </p>
         </header>
 
@@ -26,7 +27,7 @@ export default function Development() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-xl font-semibold text-slate-900">Comprehensive Website Development</h2>
           <p className="mt-3 text-slate-600">
-            Your website is often the first impression potential customers have of your business. Our WordPress management services cover all critical aspects of your site, including theme maintenance, plugin updates, uptime monitoring, and performance optimization. We ensure that your website remains fast, reliable, and secure — giving you peace of mind while you focus on your business.
+            Your website is often the first impression potential customers have of your business. Sharp GBS provides website design and development for businesses in Gonda, Mahadeo, and across Uttar Pradesh. Our WordPress management services cover theme maintenance, plugin updates, uptime monitoring, and performance optimization.
           </p>
           <p className="mt-3 text-slate-600">
             We handle daily backups, implement advanced firewall protection, and keep your CMS and plugins up to date — eliminating vulnerabilities and enhancing security. With our proactive monitoring and support, we detect and resolve issues before they impact your site or users.

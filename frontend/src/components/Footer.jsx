@@ -1,4 +1,10 @@
-import { FaEnvelope, FaFacebookSquare, FaGoogle, FaLinkedin } from "react-icons/fa";
+import {
+  FaEnvelope,
+  FaFacebookSquare,
+  FaGoogle,
+  FaLinkedin,
+} from "react-icons/fa";
+import { FaLocationDot } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -26,6 +32,15 @@ const Footer = () => {
           <p className="mx-auto max-w-sm text-sm leading-6 text-slate-400 md:mx-0">
             Reliable professional support to help your business run smoothly
             and grow with confidence.
+          </p>
+          <p className="mx-auto flex max-w-sm items-start justify-center gap-2 text-sm leading-6 text-slate-400 md:mx-0 md:justify-start">
+            <FaLocationDot
+              aria-hidden="true"
+              className="mt-1 shrink-0 text-sky-300"
+            />
+            <span>
+              Office: Parsia Agyaram Mahadeoo, Gonda, Uttar Pradesh 271601
+            </span>
           </p>
         </div>
 
@@ -74,7 +89,21 @@ const Footer = () => {
             <FaGoogle aria-hidden="true" className="text-lg" />
             Business Profile
           </a>
+          <a
+            href="https://www.azcoatingssolutions.in/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg text-sm text-slate-400 transition hover:text-white"
+          >
+            AZ Coatings partner
+          </a>
           </div>
+          <p className="mt-3 text-xs leading-5 text-slate-500">
+            Partner links may generate a commission.{" "}
+            <Link to="/legal#terms" className="underline hover:text-slate-300">
+              Disclosure
+            </Link>
+          </p>
         </div>
       </div>
 
