@@ -35,7 +35,7 @@ export default function Home() {
             <div className="space-y-7">
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/90 px-4 py-2 text-sm font-semibold text-blue-800 shadow-sm">
                 <span className="h-2 w-2 rounded-full bg-cyan-500" />
-                Business & website support in Gonda, Uttar Pradesh
+                Business & website support in India
               </span>
               <h1 className="max-w-xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.5rem]">
                 One reliable team for{" "}
